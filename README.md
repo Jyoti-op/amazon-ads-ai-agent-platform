@@ -19,7 +19,7 @@
 | **AI clients** | Works with mainstream AI assistants through MCP |
 | **Capabilities** | 99 tools covering analytics, optimisation, diagnostics, campaign management and team workflows |
 | **Data** | A cloud data lake on AWS, kept fresh by scheduled pipelines |
-| **Stack** | Python, FastMCP, FastAPI, AWS (S3, Athena, EC2, CloudWatch), Parquet / PyArrow, OAuth 2.1, Amazon Ads API, Selling Partner API |
+| **Stack** | Python, FastMCP, FastAPI, AWS (S3, Athena, EC2, CloudWatch), Parquet, OAuth 2.1, Amazon Ads API, Selling Partner API |
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 
 The agent answers from a cloud data lake that scheduled pipelines keep up to date with advertising, sales and inventory data for every account. The pipelines handle the realities of Amazon data, such as reports that arrive asynchronously and sales that keep being attributed to ads for days after a click, so the numbers the agent reports are accurate and settled.
 
-A nightly ETL pipeline writes partitioned Parquet (PyArrow) to S3 behind an Athena query layer: about 44K records per run at 99.88% success across 98 partitions, with resumable state, data-quality audits and CloudWatch monitoring.
+Daily ETL pipelines load keyword, product, campaign, order and inventory reports into monthly Parquet tables per seller on S3, queried with Athena. Every run re-pulls the last 14 days to catch late changes in Amazon's numbers, and hourly Amazon Marketing Stream data keeps spend and sales within 1-2 hours of live.
 
 ---
 
