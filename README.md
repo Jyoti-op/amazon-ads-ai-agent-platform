@@ -15,11 +15,11 @@
 | | |
 |---|---|
 | **What it is** | An MCP (Model Context Protocol) platform used by an in-house team of analysts |
-| **Scale** | 100+ seller accounts across 8 marketplaces |
+| **Scale** | 1,500+ tool calls a day from a non-technical advertising team, across 8 marketplaces |
 | **AI clients** | Works with mainstream AI assistants through MCP |
-| **Capabilities** | 60+ tools covering analytics, optimisation, diagnostics, campaign management and team workflows |
+| **Capabilities** | 99 tools covering analytics, optimisation, diagnostics, campaign management and team workflows |
 | **Data** | A cloud data lake on AWS, kept fresh by scheduled pipelines |
-| **Stack** | Python, FastAPI, MCP, AWS (S3, Athena, EC2), Amazon Ads API, Selling Partner API |
+| **Stack** | Python, FastMCP, FastAPI, AWS (S3, Athena, EC2, CloudWatch), Parquet / PyArrow, OAuth 2.1, Amazon Ads API, Selling Partner API |
 
 ---
 
@@ -58,9 +58,20 @@ flowchart LR
 
 ---
 
+## Engineering highlights
+
+- **Lean responses:** profiling the tool responses cut payloads by 99.6% (264 MB to 1.1 MB) and LLM token use from 66M to 270K.
+- **Security:** its own OAuth 2.1 authorisation server (PKCE, dynamic client registration, RS256 JWT with JWKS, rotating refresh tokens), TOTP login, and role-based access scoped per client, marketplace and tool.
+- **Safe changes:** every write is previewed, confirmed and audit-logged.
+- **Tested:** 136 regression tests.
+
+---
+
 ## Data foundation
 
 The agent answers from a cloud data lake that scheduled pipelines keep up to date with advertising, sales and inventory data for every account. The pipelines handle the realities of Amazon data, such as reports that arrive asynchronously and sales that keep being attributed to ads for days after a click, so the numbers the agent reports are accurate and settled.
+
+A nightly ETL pipeline writes partitioned Parquet (PyArrow) to S3 behind an Athena query layer: about 44K records per run at 99.88% success across 98 partitions, with resumable state, data-quality audits and CloudWatch monitoring.
 
 ---
 
@@ -75,6 +86,7 @@ The agent answers from a cloud data lake that scheduled pipelines keep up to dat
 
 ## Impact
 
+- Account optimisation went from 5-6 hours to about 30 minutes per client, for the 10+ people on the ads team who use it.
 - Analysts get answers in plain English instead of writing SQL or pulling reports by hand.
 - Multi-step analysis that used to take an analyst a long time runs in a single conversation.
 - Bulk changes go out in one batch instead of many manual console edits.
