@@ -15,7 +15,7 @@
 | | |
 |---|---|
 | **What it is** | An MCP (Model Context Protocol) platform used by an in-house team of analysts |
-| **Scale** | 1,500+ tool calls a day from a non-technical advertising team, across 8 marketplaces |
+| **Scale** | 1,500+ tool calls a day from a non-technical advertising team, across 5-6 Amazon marketplaces |
 | **AI clients** | Works with mainstream AI assistants through MCP |
 | **Capabilities** | 99 tools covering analytics, optimisation, diagnostics, campaign management and team workflows |
 | **Data** | A cloud data lake on AWS, kept fresh by scheduled pipelines |
