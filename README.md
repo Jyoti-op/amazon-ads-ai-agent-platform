@@ -58,6 +58,24 @@ flowchart LR
 
 ---
 
+## The interface
+
+The team reaches the platform through a small web console. These are demo screens: the company, accounts and numbers are invented.
+
+**Start page, with an example conversation**
+
+![Start page with an example conversation](docs/agent-home.webp)
+
+**How accounts are protected**
+
+![How accounts are protected](docs/agent-security.webp)
+
+**When a request is denied, the user sees why and how to fix it**
+
+![Errors and denials](docs/agent-denials.webp)
+
+---
+
 ## Engineering highlights
 
 - **Lean responses:** profiling the tool responses cut payloads by 99.6% (264 MB to 1.1 MB) and LLM token use from 66M to 270K.
